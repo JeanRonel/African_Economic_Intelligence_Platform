@@ -18,6 +18,6 @@ INDICATORS = {
     "chomage": "SL.UEM.TOTL.ZS",
     "population": "SP.POP.TOTL",
     "pib_par_habitant": "NY.GDP.PCAP.CD",
-    "dette_publique": "GC.DOD.TOTL.GD.ZS",
-    "pauvrete": "SI.POV.DDAY",
+    "dette_exterieure": "DT.DOD.DECT.GN.ZS",
+#   "pauvrete": "SI.POV.DDAY",
 }
