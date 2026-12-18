@@ -2,7 +2,7 @@ import requests ,json
 from config.setting import INDICATORS 
 pays=["BEN", "SEN", "CIV", "NGA", "GHA"]
 parametres ={"format":"json","date":"2000:2025","per_page":100} 
-indicator = [ "NY.GDP.MKTP.CD", "FP.CPI.TOTL.ZG", "SL.UEM.TOTL.ZS","SP.POP.TOTL", "NY.GDP.PCAP.CD", "DT.DOD.DECT.GN.ZS","SI.POV.DDAY"]
+#indicator = [ "NY.GDP.MKTP.CD", "FP.CPI.TOTL.ZG", "SL.UEM.TOTL.ZS","SP.POP.TOTL", "NY.GDP.PCAP.CD", "DT.DOD.DECT.GN.ZS","SI.POV.DDAY"]
 def recuperer():
     donnees={}
     #la boucle for pour parcourir chaque code et recuperer les données concernées
