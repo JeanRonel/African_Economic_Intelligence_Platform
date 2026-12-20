@@ -12,11 +12,6 @@ def recuperer():
             url =f"https://api.worldbank.org/v2/country/{code}/indicator/{INDICATORS[indicateur]}"
             #recuperation des données avec les pages
             rec=requests.get(url,parametres)
-            if not rec.text.startswith("["):
-                    print("Problème avec :", indicateur, code)
-                    print("Code HTTP :", rec.status_code)
-                    print("Adresse :", rec.url)
-                    print("Réponse :", rec.text[:300])
             #recuperation des donnees qui sont a l'indice 1 (les pages sont a l'indices 0)
             donnees_rec=rec.json()[1]
             donnees[indicateur][code]=donnees_rec

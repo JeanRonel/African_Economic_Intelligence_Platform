@@ -1,8 +1,8 @@
 import json
-parametres =["donnees_chomage_brutes"," dette_exterieure_brutes","donnees_inflation_brutes","donnees_pib_brutes","donnees_pib_par_habitant_brutes","donnees_population_brutes"]
+parametres =["donnees_chomage_brutes","donnees_dette_exterieure_brutes","donnees_inflation_brutes","donnees_pib_brutes","donnees_pib_par_habitant_brutes","donnees_population_brutes"]
 #parcours des nom des fichiers afin de les ouvrir un à un 
 for param in parametres :
-    fichier =open(f"data/raw/{param}.json","r",encoding="utf_8")
+    fichier =open(f"data/raw/{param}.json","r",encoding="utf-8")
     donnees=json.load(fichier)
     fichier.close()
     print(f"Analyse valeurs manquantes pour {param} :")
