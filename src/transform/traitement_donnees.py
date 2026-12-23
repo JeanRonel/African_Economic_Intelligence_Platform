@@ -30,5 +30,4 @@ for indicateur in liste[1:]:
     
 print(tab_fusion.head())
 tab_fusion.to_csv("data/processed/donnees_economiques.csv",index=False,encoding="utf-8")
-print(tab_fusion.isna().sum())#nombre de case vides par colonnes
-
+#print(tab_fusion.isna().sum())#nombre de case vides par colonnes
