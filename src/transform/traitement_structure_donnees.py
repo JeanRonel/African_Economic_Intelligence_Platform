@@ -28,6 +28,6 @@ for indicateur in liste[1:]:
     tableau=tableauDePays(indicateur)
     tab_fusion=pd.merge(tab_fusion,tableau,on=["annee","pays"])
     
-print(tab_fusion.head())
+print("Creation des tableaux!!!")
 tab_fusion.to_csv("data/processed/donnees_economiques.csv",index=False,encoding="utf-8")
 #print(tab_fusion.isna().sum())#nombre de case vides par colonnes

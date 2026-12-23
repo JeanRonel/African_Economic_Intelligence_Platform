@@ -21,3 +21,7 @@ INDICATORS = {
      "dette_exterieure": "DT.DOD.DECT.GN.ZS",
 #   "pauvrete": "SI.POV.DDAY", Beaucoup de données manquantes
 }
+
+
+BEGIN_YEAR=2000
+END_YEAR=2025

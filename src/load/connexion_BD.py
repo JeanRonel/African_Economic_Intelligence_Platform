@@ -1,9 +1,10 @@
 import os
 from dotenv import load_dotenv
+from sqlalchemy import text
 from sqlalchemy.engine import URL
 from sqlalchemy import create_engine
 import pandas as pd
-from src.transform.traitement_donnees import tab_fusion
+from src.transform.traitement_structure_donnees import tab_fusion
 load_dotenv() 
 adresse = URL.create(
     "postgresql+psycopg2",
@@ -35,6 +36,10 @@ tab_transformer=pd.merge(tab_transformer,tab_id_ind_et_nom,on="nom_indicateur")
 #04 recupere e la table mesure qui ne contient que id_annee,id_pays,id_indicateur et valeur
 tab_mesure=tab_transformer[["id_annee","id_pays","id_indicateur","valeur"]]
 #print(tab_mesure.head())
-tab_mesure.to_sql("mesure",moteur, if_exists='append',index=False)
-print("Donnees envoyéees!!!")
-print("select * from mesure",moteur)
+
+with moteur.begin() as connexion :
+    connexion.execute(text("delete from mesure"))
+    tab_mesure.to_sql("mesure",connexion,if_exists='append',index=False)
+
+print("Donnees envoyées dans la table mesure.")
+
